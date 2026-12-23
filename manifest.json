@@ -1,0 +1,19 @@
+{
+  "manifest_version": 3,
+  "name": "Meet Standup Spinner",
+  "version": "1.0.0",
+  "description": "Picks who goes next in standup by bouncing a highlight across Google Meet tiles. Everyone gets picked exactly once.",
+  "action": {
+    "default_title": "Toggle Standup Spinner"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://meet.google.com/*"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}
